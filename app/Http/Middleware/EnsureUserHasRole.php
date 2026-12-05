@@ -16,7 +16,7 @@ class EnsureUserHasRole
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         if (! $request->user() || ! in_array($request->user()->role, $roles)) {
-            abort(403, 'You are not allowed o access this page.');
+            abort(403, 'You are not allowed to access this page.');
         }
         
         return $next($request);

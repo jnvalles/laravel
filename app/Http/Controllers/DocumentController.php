@@ -62,4 +62,14 @@ class DocumentController extends Controller
 
         return $disk->response($document->path, $document->original_name);
     }
+        public function destroy(ApplicationDocument $document)
+    {
+        Gate::authorize('update', $document->application);
+
+        Storage::disk('local')->delete($document->path);
+        $document->delete();
+
+        return back()->with('success', 'Document removed.');
+    }
+
 }

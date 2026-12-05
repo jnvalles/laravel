@@ -26,6 +26,6 @@
         </div>
         <button type="submit" class="btn btn-solid theme-primary">Login</button>
     </form>
-    <p class="mt-4">Not account yet? <a href="{{ route('register') }}">Sign up</a></p>
+    <p class="mt-4">No account yet? <a href="{{ route('register') }}">Sign up</a></p>
 
 @endsection

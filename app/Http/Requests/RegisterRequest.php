@@ -25,18 +25,18 @@ class RegisterRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()->symbols()],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
             'terms' => ['accepted'],
         ];
     }
 
+
     public function messages(): array
     {
         return [
-            'email.unique' => 'The email address is already registered. Please use a different email.',
-
-            'password.min' => 'The password must be at least 8 characters long.',
+            'email.unique' => 'An account with this email address already exists.',
+            'terms.accepted' => 'You must agree to the data privacy statement.',
         ];
     }
 }

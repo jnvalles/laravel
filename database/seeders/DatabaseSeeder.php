@@ -2,10 +2,11 @@
 
 namespace Database\Seeders;
 
-use App\Models\Application;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+
+use App\Models\Application;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,22 +17,24 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // admin
+        // 1. One admin account
         User::factory()->admin()->create([
             'name' => 'Admission Officer',
             'email' => 'admin@admission.test',
             'password' => 'password',
         ]);
 
+        // 2. One applicant account that has no application yet
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Juan Dela Cruz',
+            'email' => 'applicant@admission.test',
+            'password' => 'password',
         ]);
 
-        // programs
+        // 3. Programs
         $this->call(ProgramSeeder::class);
 
-        // 30 applications
+        // 4. 30 more applicants, each with one application
         Application::factory()->count(30)->create();
     }
 }

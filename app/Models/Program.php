@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models;
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +12,7 @@ use Override;
 class Program extends Model
 {
     use HasFactory, SoftDeletes;
-   
+
     protected $fillable = [
         'code',
         'name',
@@ -32,9 +33,9 @@ class Program extends Model
         return $this->hasMany(Application::class);
     }
 
-    public function scopeActive(Builder $query): Builder
-    {
-        return $query->where('is_active', true);
-    }
 
+    public function scopeActive(Builder $query): void
+    {
+        $query->where('is_active', true);
+    }
 }

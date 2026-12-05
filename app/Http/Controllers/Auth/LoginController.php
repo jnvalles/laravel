@@ -21,22 +21,27 @@ class LoginController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials)) {
-            $request->boolean('remember');
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            $request->session()->regenerate();
 
             /** @var \App\Models\User $user */
             $user = Auth::user();
 
-            $home  = $user->isAdmin() ? route('admin.dashboard') : route('applicant.dashboard');
+            $home = $user->isAdmin()
+                ? route('admin.dashboard')
+                : route('applicant.dashboard');
 
             return redirect()->intended($home);
         }
 
         return back()
-        ->withErrors(['email' => 'The provided credentials do not match our records.',])
-        ->onlyInput('email');
+            ->withErrors(['email' => 'The provided credentials do not match our records.'])
+            ->onlyInput('email');
     }
 
+    /**
+     * Log the user out.
+     */
     public function destroy(Request $request)
     {
         Auth::logout();
@@ -44,6 +49,6 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('success', 'You have been logged out successfully.');
+        return redirect()->route('home')->with('success', 'You have been logged out.');
     }
 }

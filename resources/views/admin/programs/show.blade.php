@@ -1,5 +1,4 @@
 @extends('layout')
-
 @section('title', $program->code)
 
 @section('content')
@@ -39,5 +38,7 @@
 
     <a href="{{ route('admin.programs.edit', $program) }}" class="btn btn-sm btn-outline theme-primary">Edit</a>
     <a href="{{ route('admin.programs.index') }}" class="btn btn-sm btn-secondary">Return to List</a>
+ <button type="submit" class="btn btn-solid theme-primary">Save and Notify Applicant</button>
+    </form>
 
 @endsection

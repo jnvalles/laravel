@@ -3,13 +3,14 @@
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\Applicant\ApplicationController;
-use App\Http\Controllers\ApplicantDashboardController;
+use App\Http\Controllers\Applicant\DashboardController as ApplicantDashboardController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Middleware\CheckAdmissionPeriod;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\ApplicationReviewController;
 
 // ---------------- Public pages ----------------
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -54,6 +55,10 @@ Route::middleware(['auth', 'role:applicant'])->prefix('applicant')->name('applic
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
     Route::resource('programs', ProgramController::class);
+
+    Route::get('/applications', [ApplicationReviewController::class, 'index'])->name('applications.index');
+    Route::get('/applications/{application}', [ApplicationReviewController::class, 'show'])->name('applications.show');
+    Route::patch('/applications/{application}/status', [ApplicationReviewController::class, 'updateStatus'])->name('applications.status');
 });
 
 // ---------------- Fallback 404 ----------------

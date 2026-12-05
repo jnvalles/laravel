@@ -1,52 +1,81 @@
 @extends('layout')
 
-@section('title', 'My Application')
+@section('title', 'Admin Dashboard')
 
 @section('content')
 
-    <h1 class="mb-4">Hello, {{ auth()->user()->name }}!</h1>
+    <h1 class="mb-4">Admin Dashboard</h1>
 
-    @if (! $application)
-
-        <div class="card">
-            <div class="card-body text-center py-5">
-                <h4>You have not started your application yet.</h4>
-                <p>Fill out the application form and upload your requirements.</p>
-                <a href="{{ route('applicant.application.create') }}" class="btn btn-lg btn-solid theme-primary">Start Application</a>
+    {{-- 1. One card per status --}}
+    <div class="grid gap-3 mb-5">
+        @foreach (\App\Enums\ApplicationStatus::cases() as $status)
+            <div class="g-col-6 md:g-col-2">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h2 class="mb-2">{{ $counts[$status->value] }}</h2>
+                        <a href="{{ route('admin.applications.index', ['status' => $status->value]) }}">
+                            <x-status-badge :status="$status" />
+                        </a>
+                    </div>
+                </div>
             </div>
-        </div>
+        @endforeach
+    </div>
 
-    @else
+    {{-- 2. Newly submitted applications --}}
+    <h4 class="mb-3">Newly Submitted</h4>
 
-        <table class="table">
-            <tr><th>Reference No.</th> <td>{{ $application->reference_no }}</td></tr>
+    <table class="table table-striped align-middle mb-5">
+        <thead>
             <tr>
-                <th>Status</th>
-                <td>
-                    <x-status-badge :status="$application->status" />
-                </td>
+                <th>Reference No.</th>
+                <th>Applicant</th>
+                <th>Program</th>
+                <th>Submitted</th>
+                <th>Actions</th>
             </tr>
+        </thead>
+        <tbody>
+            @forelse ($latest as $application)
+                <tr>
+                    <td>{{ $application->reference_no }}</td>
+                    <td>{{ $application->full_name }}</td>
+                    <td>{{ $application->program->code }}</td>
+                    <td>{{ $application->submitted_at->diffForHumans() }}</td>
+                    <td>
+                        <a href="{{ route('admin.applications.show', $application) }}" class="btn btn-sm btn-outline theme-primary">Review</a>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="5" class="text-center py-4">No new submissions.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+
+    {{-- 3. Applicants per program --}}
+    <h4 class="mb-3">Applicants per Program</h4>
+
+    <table class="table table-striped align-middle">
+        <thead>
             <tr>
                 <th>Program</th>
-                <td>{{ $application->program->code }} &mdash; {{ $application->program->name }}</td>
+                <th>Slots</th>
+                <th>Applicants</th>
+                <th>Approved</th>
             </tr>
-            <tr> <th>Name</th> <td>{{ $application->full_name }}</td></tr>
-            <tr>
-                <th>Documents uploaded</th>
-                <td>{{ $application->documents->count() }} of {{ count(\App\Models\ApplicationDocument::TYPES) }}</td>
-            </tr>
-            @if ($application->remarks)
+        </thead>
+        <tbody>
+            @foreach ($programs as $program)
                 <tr>
-                    <th>Remarks</th>
-                    <td>{{ $application->remarks }}</td>
+                    <td>{{ $program->code }} &mdash; {{ $program->name }}</td>
+                    <td>{{ $program->slots }}</td>
+                    <td>{{ $program->applications_count }}</td>
+                    <td>{{ $program->approved_count }}</td>
                 </tr>
-            @endif
-        </table>
-
-        @can('update', $application)
-            <a href="{{ route('applicant.documents.index', $application) }}" class="btn btn-solid theme-primary">Upload Requirements</a>
-        @endcan
-
-    @endif
+            @endforeach
+        </tbody>
+    </table>
 
 @endsection

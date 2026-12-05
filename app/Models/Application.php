@@ -14,13 +14,19 @@ class Application extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'program_id', 'reference_no', 'first_name', 'middle_name', 'last_name',
-        'birth_date', 'sex', 'contact_number', 'address',
-        'last_school_attended', 'general_average',
-        'status', 'remarks',
-        'submitted_at', 'reviewed_at', 'reviewed_by',
+        'program_id',
+        'reference_no',
+        'first_name',
+        'middle_name',
+        'last_name',
+        'birth_date',
+        'sex',
+        'contact_number',
+        'address',
+        'last_school_attended',
+        'general_average',
+        'submitted_at',
     ];
-
     public function casts(): array
     {
         return [
@@ -77,7 +83,7 @@ class Application extends Model
     protected function fullName(): Attribute
     {
         return Attribute::make(
-            get: fn () => trim("{$this->first_name} {$this->middle_name} {$this->last_name}"),
+            get: fn() => trim("{$this->first_name} {$this->middle_name} {$this->last_name}"),
         );
     }
 }

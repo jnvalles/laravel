@@ -36,12 +36,11 @@ class ApplicationRequest extends FormRequest
             'general_average' => ['required', 'numeric', 'between:75,100'],
         ];
     }
-
     public function messages(): array
     {
         return [
             'contact_number.regex' => 'The contact number must be an 11-digit mobile number starting with 09.',
-            'birth_date.before' => 'You must be at least 15 years old.',
+            'birth_date.before' => 'Applicants must be at least 15 years old.',
         ];
     }
 
@@ -49,7 +48,7 @@ class ApplicationRequest extends FormRequest
     {
         return [
             'program_id' => 'program',
-            'general_average' => 'general average',
+            'general_average' => 'general weighted average',
         ];
     }
 }
